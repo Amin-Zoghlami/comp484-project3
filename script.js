@@ -68,7 +68,7 @@ function runTimer() {
 
 // Start the timer (only if it is not already running):
 function startTimer() {
-    if (timerInterval === null) {
+    if (timerInterval === null  && !testFinished) {
         startTime = Date.now();
         timerInterval = setInterval(runTimer, 10);
     }
@@ -288,6 +288,8 @@ function reset() {
 
 // Start the clock on the first real key press (ignore Shift, Ctrl, arrows, etc.).
 testArea.addEventListener("keydown", function (event) {
+    if (testFinished) return; // test is over: ignore further keystrokes until "Start over"
+    
     if (event.key.length === 1 || event.key === "Backspace") {
         startTimer();
     }
