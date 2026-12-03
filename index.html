@@ -5,8 +5,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Timed Typing Test App</title>
-    <script src="script.js" async></script>
-    <link rel="stylesheet" href="//fonts.googleapis.com/css?family=Source+Sans+Pro:400,400i,700,700i,900,900i" type="text/css" media="all">
+    <!-- "defer" (instead of "async") makes sure the script runs AFTER the page has been parsed,
+         so document.querySelector() can find every element below. -->
+    <script src="script.js" defer></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,400i,700,700i,900,900i" type="text/css" media="all">
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -19,13 +21,32 @@
             <p>This is a typing test. Your goal is to duplicate the provided text, EXACTLY, in the field below. The timer starts when you start typing, and only stops when you match this text exactly. Good Luck!</p>
         </article><!-- .intro -->
         <section class="test-area">
+            <!-- The JavaScript replaces this placeholder with a random paragraph -->
             <div id="origin-text">
                 <p>The text to test.</p>
             </div><!-- #origin-text -->
 
+            <!-- PROGRESS BAR
+                 #progress-track is the empty grey bar; #progress-fill is the coloured part
+                 whose width is set by JavaScript (0% to 100%) as the user types correctly.
+                 The ARIA attributes let screen readers announce the progress. -->
+            <div class="progress">
+                <div id="progress-track" role="progressbar" aria-label="Text completed"
+                     aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                    <div id="progress-fill"></div>
+                </div>
+                <span id="progress-label">0%</span>
+            </div><!-- .progress -->
+
             <div class="test-wrapper">
                 <textarea id="test-area" name="textarea" rows="6" placeholder="The clock starts when you start typing."></textarea>
             </div><!-- .test-wrapper -->
+
+            <!-- Live performance metrics -->
+            <div class="stats">
+                <div class="stat"><span class="stat-value" id="wpm">0</span> WPM</div>
+                <div class="stat"><span class="stat-value" id="errors">0</span> errors</div>
+            </div><!-- .stats -->
 
             <div class="meta">
                 <section id="clock">
@@ -34,6 +55,13 @@
 
                 <button id="reset">Start over</button>
             </div><!-- .meta -->
+
+            <!-- Top three scores, filled in from localStorage by JavaScript -->
+            <section class="scoreboard">
+                <h2>Top three fastest scores</h2>
+                <ol id="high-scores"></ol>
+                <button id="clear-scores" type="button">Clear scores</button>
+            </section><!-- .scoreboard -->
         </section><!-- .test-area -->
     </main>
 

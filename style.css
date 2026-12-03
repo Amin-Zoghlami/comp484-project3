@@ -137,10 +137,18 @@ body {
     padding: 0 2em;
 }
 
+/* Default (idle) state: grey border. The JS adds one of the
+   state classes below while the test is running. */
 .test-wrapper {
     border: 10px solid grey;
     border-radius: 10px;
+    transition: border-color 0.15s ease; /* smooth colour changes */
 }
+
+/* DYNAMIC VISUAL FEEDBACK: border colour states */
+.test-wrapper.is-typing   { border-color: #2a6fdb; } /* blue: typing, everything matches */
+.test-wrapper.is-error    { border-color: #e8452c; } /* orange/red: typo detected */
+.test-wrapper.is-complete { border-color: #2e9e5b; } /* green: test completed */
 
 #origin-text {
     margin: 1em 0;
@@ -185,4 +193,109 @@ body {
 #reset:hover {
     color: white;
     background-color: #E95D0F;
+}
+
+/*--------------------------------------------------------------
+Progress bar
+--------------------------------------------------------------*/
+.progress {
+    display: flex;
+    align-items: center;
+    gap: 0.75em;
+    margin-bottom: 1em;
+}
+
+/* The empty track the fill grows inside of */
+#progress-track {
+    flex: 1;
+    height: 14px;
+    background: #dcdcdc;
+    border-radius: 7px;
+    overflow: hidden; /* keeps the fill inside the rounded ends */
+}
+
+/* The fill: JavaScript sets its width from 0% to 100%.
+   The transition makes it glide instead of jumping. */
+#progress-fill {
+    width: 0;
+    height: 100%;
+    background: #429890;
+    border-radius: 7px;
+    transition: width 0.15s ease-out;
+}
+
+#progress-label {
+    min-width: 3em;
+    text-align: right;
+    font-weight: bold;
+}
+
+/*--------------------------------------------------------------
+Live stats
+--------------------------------------------------------------*/
+.stats {
+    display: flex;
+    gap: 2em;
+    margin-top: 1em;
+}
+
+.stat-value {
+    font-size: 1.6em;
+    font-weight: bold;
+}
+
+/*--------------------------------------------------------------
+Scoreboard (top three scores from localStorage)
+--------------------------------------------------------------*/
+.scoreboard {
+    margin-top: 2.5em;
+    padding-top: 1em;
+    border-top: 2px solid #ededed;
+}
+
+.scoreboard h2 {
+    margin: 0 0 0.5em;
+    font-size: 1.3em;
+}
+
+.scoreboard ol {
+    margin: 0 0 1em;
+    padding-left: 1.5em;
+}
+
+.scoreboard li {
+    margin-bottom: 0.4em;
+}
+
+.scoreboard li.empty {
+    list-style: none;
+    margin-left: -1.5em;
+    color: #666;
+}
+
+#clear-scores {
+    padding: 0.3em 0.8em;
+    font-size: 0.85em;
+    color: #0D1B2E;
+    background: white;
+    border: 2px solid #0D1B2E;
+    cursor: pointer;
+}
+
+#clear-scores:hover {
+    color: white;
+    background: #0D1B2E;
+}
+
+/* Keyboard focus stays visible on the buttons */
+button:focus-visible {
+    outline: 3px solid #2a6fdb;
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #progress-fill,
+    .test-wrapper {
+        transition: none;
+    }
 }
